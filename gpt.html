@@ -1,0 +1,158 @@
+// Fake Data (later you can fetch from API like OpenWeatherMap)
+const currentWeather = {
+  date: "19-08-2025",
+  temp: 25.6,
+  high: 26.3,
+  low: 13.6,
+  condition: "Fair",
+  humidity: 41,
+  wind: 11.0,
+  hourly: [
+    { time: "12:00", temp: 25.6 },
+    { time: "01:00", temp: 26.3 },
+    { time: "02:00", temp: 26.0 },
+    { time: "03:00", temp: 25.4 },
+    { time: "04:00", temp: 24.9 },
+    { time: "05:00", temp: 23.6 },
+  ]
+};
+
+const forecast = [
+  { day: "Tue", high: 26.3, low: 13.6, rain: 0.0 },
+  { day: "Wed", high: 26.6, low: 15.7, rain: 0.0 },
+  { day: "Thu", high: 27.4, low: 16.5, rain: 0.0 },
+  { day: "Fri", high: 27.6, low: 17.6, rain: 0.3 },
+  { day: "Sat", high: 27.5, low: 18.0, rain: 0.4 },
+  { day: "Sun", high: 27.7, low: 17.7, rain: 0.2 },
+  { day: "Mon", high: 27.9, low: 17.8, rain: 0.0 }
+];
+
+// Insert Current Weather
+document.getElementById("date").textContent = currentWeather.date;
+document.getElementById("temp").textContent = currentWeather.temp;
+document.getElementById("high").textContent = currentWeather.high;
+document.getElementById("low").textContent = currentWeather.low;
+document.getElementById("condition").textContent = currentWeather.condition;
+document.getElementById("humidity").textContent = currentWeather.humidity;
+document.getElementById("wind").textContent = currentWeather.wind;
+
+// Insert Hourly Forecast
+const hourlyContainer = document.getElementById("hourly");
+currentWeather.hourly.forEach(hour => {
+  const div = document.createElement("div");
+  div.innerHTML = `<p>${hour.time}</p><p>${hour.temp}°C</p>`;
+  hourlyContainer.appendChild(div);
+});
+
+// Insert 7-day Forecast
+const forecastContainer = document.getElementById("forecast");
+forecast.forEach(day => {
+  const card = document.createElement("div");
+  card.classList.add("forecast-card");
+  card.innerHTML = `
+    <p><strong>${day.day}</strong></p>
+    <p>High: ${day.high}°C</p>
+    <p>Low: ${day.low}°C</p>
+    <p>Rain: ${day.rain} mm</p>
+  `;
+  forecastContainer.appendChild(card);
+});
+
+
+
+function drawForecastChart(forecastData) {
+  const canvas = document.getElementById("forecastChart");
+  const ctx = canvas.getContext("2d");
+
+  // Extract data
+  const days = forecastData.map(d => d.day);
+  const highs = forecastData.map(d => d.high);
+  const lows = forecastData.map(d => d.low);
+
+  // Chart dimensions
+  const padding = 40;
+  const width = canvas.width - padding * 2;
+  const height = canvas.height - padding * 2;
+
+  // Find min/max for scaling
+  const maxTemp = Math.max(...highs);
+  const minTemp = Math.min(...lows);
+
+  // Helper to scale Y values
+  function getY(temp) {
+    return padding + height - ((temp - minTemp) / (maxTemp - minTemp)) * height;
+  }
+
+  // Helper to scale X values
+  function getX(index) {
+    return padding + (index / (days.length - 1)) * width;
+  }
+
+  // Clear canvas
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Draw grid lines
+  ctx.strokeStyle = "#ddd";
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 5; i++) {
+    const y = padding + (i / 5) * height;
+    ctx.beginPath();
+    ctx.moveTo(padding, y);
+    ctx.lineTo(canvas.width - padding, y);
+    ctx.stroke();
+  }
+
+  // Draw Highs (red line)
+  ctx.strokeStyle = "red";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  highs.forEach((t, i) => {
+    const x = getX(i);
+    const y = getY(t);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  // Draw Lows (blue line)
+  ctx.strokeStyle = "blue";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  lows.forEach((t, i) => {
+    const x = getX(i);
+    const y = getY(t);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  // Draw points and labels
+  ctx.fillStyle = "black";
+  highs.forEach((t, i) => {
+    const x = getX(i);
+    const y = getY(t);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillText(`${t}°`, x - 10, y - 10);
+  });
+
+  lows.forEach((t, i) => {
+    const x = getX(i);
+    const y = getY(t);
+    ctx.beginPath();
+    ctx.arc(x, y, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillText(`${t}°`, x - 10, y + 20);
+  });
+
+  // Draw day labels
+  ctx.fillStyle = "gray";
+  days.forEach((day, i) => {
+    const x = getX(i);
+    ctx.fillText(day, x - 10, canvas.height - 10);
+  });
+}
+
+// Call function with your forecast data
+drawForecastChart(forecast);
