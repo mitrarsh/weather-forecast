@@ -8,8 +8,8 @@
   </head>
   <body>
     <header>
-      <h1>Ayr Weather Forecast</h1>
-      <h4>Australia/QLD/Northern</h4>
+      <h1 id="city">Ayr Weather Forecast</h1>
+      <h4 id="location">Australia/QLD/Northern</h4>
 
       <div class="nav-bar">
         <a href="/index.html" class="nav-bar-option nav-bar-option">
@@ -31,87 +31,12 @@
         <a href="/pages/5-day.html" class="btn btn-long">5-day Forcast </a>
       </div>
 
-      <nav></nav>
     </header>
     <main>
-      <div class="forecast-section flex-col gap">
-        <div class="forecast-section-box flex">
-          <div class="forecast-day gap flex-col">
-            <h3>Fri</h3>
-            <h4>Sep 5</h4>
-          </div>
-          <div class="forecast-section-box-item weather-description">
-            Light Rain
-          </div>
-          <div class="forecast-section-box-item">
-            <img class="forecast-section-box-icon" src="/assets/icons/Cloud rain.svg" alt="">
-          </div>
-          <div class="forecast-section-box-item">
-            21°C/26°C
-          </div>
-        </div>
-        <div class="forecast-section-box flex">
-          <div class="forecast-day gap flex-col">
-            <h3>Fri</h3>
-            <h4>Sep 5</h4>
-          </div>
-          <div class="forecast-section-box-item weather-description">
-            Light Rain
-          </div>
-          <div class="forecast-section-box-item">
-            <img class="forecast-section-box-icon" src="/assets/icons/Cloud rain.svg" alt="">
-          </div>
-          <div class="forecast-section-box-item">
-            21°C/26°C
-          </div>
-        </div>
-        <div class="forecast-section-box flex">
-          <div class="forecast-day gap flex-col">
-            <h3>Fri</h3>
-            <h4>Sep 5</h4>
-          </div>
-          <div class="forecast-section-box-item weather-description">
-            Light Rain
-          </div>
-          <div class="forecast-section-box-item">
-            <img class="forecast-section-box-icon" src="/assets/icons/Cloud rain.svg" alt="">
-          </div>
-          <div class="forecast-section-box-item">
-            21°C/26°C
-          </div>
-        </div>
-        <div class="forecast-section-box flex">
-          <div class="forecast-day gap flex-col">
-            <h3>Fri</h3>
-            <h4>Sep 5</h4>
-          </div>
-          <div class="forecast-section-box-item weather-description">
-            Light Rain
-          </div>
-          <div class="forecast-section-box-item">
-            <img class="forecast-section-box-icon" src="/assets/icons/Cloud rain.svg" alt="">
-          </div>
-          <div class="forecast-section-box-item">
-            21°C/26°C
-          </div>
-        </div>
-        <div class="forecast-section-box flex">
-          <div class="forecast-day gap flex-col">
-            <h3>Fri</h3>
-            <h4>Sep 5</h4>
-          </div>
-          <div class="forecast-section-box-item weather-description">
-            Light Rain
-          </div>
-          <div class="forecast-section-box-item">
-            <img class="forecast-section-box-icon" src="/assets/icons/Cloud rain.svg" alt="">
-          </div>
-          <div class="forecast-section-box-item">
-            21°C/26°C
-          </div>
-        </div>
+      <div id="forecast-container" class="forecast-section flex-col gap">
+        
       </div>
     </main>
-    <script src="script.js"></script>
+    <script src="../script.js"></script>
   </body>
 </html>

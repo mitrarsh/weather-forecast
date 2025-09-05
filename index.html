@@ -8,8 +8,8 @@
   </head>
   <body>
     <header>
-      <h1>Ayr Weather Forecast</h1>
-      <h4>Australia/QLD/Northern</h4>
+      <h1 id="city">Ayr Weather Forecast</h1>
+      <h4 id="location">Australia/QLD/Northern</h4>
 
       <div class="nav-bar">
         <a href="/index.html" class="nav-bar-option nav-bar-option">
@@ -32,9 +32,9 @@
     <main>
       <div class="flex">
         <div class="dot"></div>
-        <p>Updated 10 minutes ago</p>
+        <p id="updated">Updated 10 minutes ago</p>
       </div>
-      <div class="section weather-station ">
+      <div id="weather-station-container" class="section weather-station ">
         <div class="weather-section-box">
           <div class="weather-station-icon">
             <img class="icon" src="/assets/icons/Cloud rain.svg" alt="" />

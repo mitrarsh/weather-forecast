@@ -8,8 +8,8 @@
   </head>
   <body>
     <header>
-      <h1>Ayr Weather Forecast</h1>
-      <h4>Australia/QLD/Northern</h4>
+      <h1 id="city">Ayr Weather Forecast</h1>
+      <h4 id="location">Australia/QLD/Northern</h4>
 
       <div class="nav-bar">
         <a href="/index.html" class="nav-bar-option nav-bar-option">
@@ -38,106 +38,30 @@
             <div class="flex">
               <div class="now-day">
                 <div class="flex">
-                  <img
-                  src="/assets/icons/weather/cloud.svg"
-                  alt=""
-                  class="now-icon"
-                />
-                <p class="now-temp">27</p>
-                <h4>°C  | F</h4>
+                  <div id="now-div">
+                    <img
+                    src="/assets/icons/weather/cloud.svg"
+                    alt=""
+                    class="now-icon"
+                  />
+                  </div>
+                <p id="now-temp" class="now-temp"></p>
+                <p id="now-temp-f" class="now-temp"></p>
+                <h4><span id="c">°C</span>  | <span id="f">F</span></h4>
                 </div>
-                <h4>Humidity: 51%</h4>
-                <h4>Humidity: 51%</h4>
+                <h4  id="now-humidity"></h4>
+                <h4 id="now-wind"></h4>
               </div>
             </div>
             <div class="now-day">
-              <h4>Humidity: 51%</h4>
-              <h3>Humidity: 51%</h3>
+              <h4 id="now-day"></h4>
+              <h3 id="now-condition"></h3>
             </div>
           </div>
         </div>
         <div class="section today-section now-section">
-          <div class="all-day">
-            <div class="grid-div div1"> 
-                <h4>14:00</h4>
-                <img
-                  src="/assets/icons/weather/cloud.svg"
-                />
-                <p class="now-temp">27</p>
-
-                <p>Humidity: 51%</p>
-                <h4>Humidity: 51%</h4>
-            </div>
-            <div class="grid-div div2">
-              <h4>14:00</h4>
-                <img
-                  src="/assets/icons/weather/cloud.svg"
-                />
-                <p class="now-temp">27</p>
-
-                <p>Humidity: 51%</p>
-                <h4>Humidity: 51%</h4>
-            </div>
-            <div class="grid-div div3">
-              <h4>14:00</h4>
-                <img
-                  src="/assets/icons/weather/cloud.svg"
-                />
-                <p class="now-temp">27</p>
-
-                <p>Humidity: 51%</p>
-                <h4>Humidity: 51%</h4>
-            </div>
-            <div class="grid-div div4">
-              <h4>14:00</h4>
-                <img
-                  src="/assets/icons/weather/cloud.svg"
-                />
-                <p class="now-temp">27</p>
-
-                <p>Humidity: 51%</p>
-                <h4>Humidity: 51%</h4>
-            </div>
-            <div class="grid-div div5">
-              <h4>14:00</h4>
-                <img
-                  src="/assets/icons/weather/cloud.svg"
-                />
-                <p class="now-temp">27</p>
-
-                <p>Humidity: 51%</p>
-                <h4>Humidity: 51%</h4>
-            </div>
-            <div class="grid-div div6">
-              <h4>14:00</h4>
-                <img
-                  src="/assets/icons/weather/cloud.svg"
-                />
-                <p class="now-temp">27</p>
-
-                <p>Humidity: 51%</p>
-                <h4>Humidity: 51%</h4>
-            </div>
-              <div class="last-row">
-                <div class="grid-div div7">
-                  <h4>14:00</h4>
-                    <img
-                      src="/assets/icons/weather/cloud.svg"
-                    />
-                    <p class="now-temp">27</p>
-
-                    <p>Humidity: 51%</p>
-                    <h4>Humidity: 51%</h4>
-                </div>
-                <div class="grid-div div8">
-                  <h4>14:00</h4>
-                    <img
-                      src="/assets/icons/weather/cloud.svg"
-                    />
-                    <p class="now-temp">27</p>
-
-                    <p>Humidity: 51%</p>
-                    <h4>Humidity: 51%</h4>
+          <div id="hourly-container" class="all-day">
+            
                 </div>
               </div>
             </div>
@@ -147,6 +71,6 @@
         </div>
       </div>
     </main>
-    <script src="script.js"></script>
+    <script src="../script.js"></script>
   </body>
 </html>

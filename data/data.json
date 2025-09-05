@@ -1,7 +1,10 @@
 {
   "updated": "10 minutes ago",
   "now": {
-    "temperature": 27,
+    "day":"Wedneday",
+    "wind": 16,
+    "temperature-c": 27,
+    "temperature-f": 80.6,
     "humidity": 51,
     "condition": "Cloudy",
     "icon": "/assets/icons/weather/cloud.svg"
@@ -14,7 +17,7 @@
     { "time": "01:00", "temperature": 20, "humidity": 75, "condition": "Clear Sky", "icon": "/assets/icons/weather/moon.svg" },
     { "time": "04:00", "temperature": 19, "humidity": 78, "condition": "Few Clouds", "icon": "/assets/icons/weather/cloud.svg" },
     { "time": "07:00", "temperature": 21, "humidity": 80, "condition": "Broken Clouds", "icon": "/assets/icons/weather/cloud.svg" },
-    { "time": "10:00", "temperature": 25, "humidity": 68, "condition": "Broken Clouds", "icon": "/assets/icons/weather/cloud.svg" },
+    { "time": "10:00", "temperature": 25, "humidity": 68, "condition": "Thunderstorm", "icon": "/assets/icons/weather/cloud.svg" },
     { "time": "13:00", "temperature": 28, "humidity": 60, "condition": "Broken Clouds", "icon": "/assets/icons/weather/cloud.svg" }
   ],
   "daily": [
@@ -23,5 +26,19 @@
     { "day": "Sun", "date": "Sep 7", "condition": "Clear Sky", "icon": "/assets/icons/sun.svg", "min": 22, "max": 30 },
     { "day": "Mon", "date": "Sep 8", "condition": "Thunderstorm", "icon": "/assets/icons/storm.svg", "min": 19, "max": 24 },
     { "day": "Tue", "date": "Sep 9", "condition": "Broken Clouds", "icon": "/assets/icons/cloud.svg", "min": 23, "max": 29 }
+  ],
+  "location": {
+    "city": "Ayr",
+    "region": "QLD",
+    "country": "Australia",
+    "zone": "Northern"
+  },
+  "weather": [
+    {"key": "Temperature","value": "21.4°C"},
+    {"key": "Humidity","value": "85.4 %"},
+    {"key": "Wind Speed","value": "2.95 m/s"},
+    {"key": "Wind Direction","value": "NNE (21°)"},
+    {"key": "Rain","value": "1.7 mm"},
+    {"key": "Delta T","value": "1.8°C"}
   ]
 }

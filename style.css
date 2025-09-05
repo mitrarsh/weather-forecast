@@ -135,6 +135,9 @@ p {
   display: flex;
   flex-direction: column;
 }
+.display-none{
+  display: none;
+}
 /*  global classes */
 
 button{cursor: pointer;}
@@ -151,7 +154,7 @@ main{
   justify-content: space-between;
 }
 /* btn */
-.btn-nav-links{}
+
 .btn{
   border: 2px solid var(--clr-gray-light);
   width: 50%;
@@ -162,7 +165,7 @@ main{
   text-align: center;
 }
 
-.btn:active{
+.btn.active{
   background-color: var(--clr-primary-dark);
   border: none;
   color: white;
@@ -203,7 +206,7 @@ main{
   border-bottom: var(--clr-gray-light) 2px solid;
   color: black;
 }
-.nav-bar-option:active{
+.nav-bar-option.active{
   border-bottom: var(--clr-primary-dark) 2px solid;
   color: var(--clr-primary-dark);
 }
@@ -216,9 +219,7 @@ main{
   }
 }
 /* weather station */
-.weather-station{
 
-}
 .icon{
     width: 2rem;
   height: 2rem;
@@ -280,8 +281,14 @@ main{
 }
 
 /* today//////////////////////////////////////////////// */
+.active{
+  color:var(--clr-primary-light)
+}
+#c, #f{
+  cursor: pointer;
+}
 .now-icon{
-  width: 5rem;
+  width: 9rem;
 }
 .today-section{
   justify-content: center;
@@ -290,7 +297,7 @@ main{
   display: flex;
 }
 .now-temp{
-  font-size: 3rem;
+  font-size: 1.5rem;
 }
 .now{
   display: flex;
@@ -325,8 +332,14 @@ main{
 .grid-div{
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
+  height: 100%;
+
+}
+.condition-icon{
+  flex-grow: 1;
+  width: 4rem;
 }
 .div1 { grid-area: 1 / 1 / 2 / 2; }
 .div2 { grid-area: 1 / 2 / 2 / 3; }
@@ -372,7 +385,8 @@ main{
 }
 
 .forecast-section-box-icon{
-  width: 1.5rem;
+  width: 3rem;
+
 }
 .weather-description{
   display: none;
@@ -385,9 +399,13 @@ main{
     display: block;
   }
 .forecast-section-box{
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 8rem;
 }
 .forecast-day{
   flex-grow: 0
+}
+.forecast-section-box-item{
+  
 }
 }
